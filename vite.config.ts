@@ -1,7 +1,13 @@
-import react from '@vitejs/plugin-react'
+﻿import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
+import { calendarApi } from './calendar-api.ts'
 
-// https://vite.dev/config/
 export default defineConfig({
-  plugins: [react()],
+  server:{fs:{deny:['.env','.env.*','*.{crt,pem}','**/.git/**','**/*.sqlite*']}},
+  plugins: [react(), {
+    name:'salon-calendar',
+    configureServer(server){server.middlewares.use(calendarApi())},
+    configurePreviewServer(server){server.middlewares.use(calendarApi())},
+  }],
 })
+

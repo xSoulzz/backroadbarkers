@@ -1,6 +1,11 @@
 ﻿import { Icon } from './components'
 
-export const CONTACT = {phone:'(250) 425-5441',tel:'tel:+12504255441',email:'info@backroadbarkers.com',address:'5581 Hwy 31, V0G 1M0',maps:'https://www.google.com/maps/dir/?api=1&destination=5581%20Hwy%2031%2C%20V0G%201M0%2C%20Canada',mailto:'mailto:info@backroadbarkers.com'}
+const destination=encodeURIComponent('5581 Hwy 31, Kaslo, BC V0G 1M0, Canada')
+const facebookId='61583363224821'
+export const CONTACT = {
+ facebook:'https://www.facebook.com/profile.php?id='+facebookId,
+ messenger:'https://m.me/'+facebookId,
+ phone:'(250) 425-5441',tel:'tel:+12504255441',email:'info@backroadbarkers.com',address:'5581 Hwy 31, V0G 1M0',destination,maps:'https://www.google.com/maps/dir/?api=1&destination='+destination,mailto:'mailto:info@backroadbarkers.com'}
 // Set this to the real appointment route once supplied; preserve existing booking meanwhile.
 export const APPOINTMENT_URL: string | undefined = undefined
 export function BookingCTA({onBook,className='green',label='Book Appointment'}:{onBook:()=>void;className?:string;label?:string}) {

@@ -36,3 +36,10 @@ test('all originals exist intact at their supplied 206px size with no duplicates
   assert.ok(entry.alt.length>20)
  }
 })
+
+test('scrapbook includes every supplied photo exactly once, with captions', async()=>{
+ const {chapters}=await import('../src/album.ts')
+ const photos=chapters.flatMap(chapter=>chapter.photos)
+ assert.deepEqual(photos.map(([id])=>id).sort(),galleryManifest.map(entry=>entry.id).sort())
+ assert.ok(photos.every(([,caption])=>caption.trim().length))
+})

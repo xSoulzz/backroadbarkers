@@ -8,7 +8,9 @@
     "build": "tsc -b && vite build",
     "lint": "oxlint",
     "preview": "vite preview",
-    "test:gallery": "node --test tests/gallery.test.mjs"
+    "test:gallery": "node --test tests/gallery.test.mjs",
+    "calendar:key": "node calendar-key.mjs",
+    "start": "node server.mjs"
   },
   "dependencies": {
     "react": "^19.3.1",

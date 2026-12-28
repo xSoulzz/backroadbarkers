@@ -1,0 +1,99 @@
+﻿.contact-banner {
+ position:relative;
+ isolation:isolate;
+ display:grid;
+ align-items:center;
+ min-height:clamp(280px,23vw,365px);
+ background:#10372a;
+ color:#fffcf4;
+}
+.contact-banner img,.contact-banner:after {
+ position:absolute;
+ inset:0;
+ height:100%;
+ width:100%;
+ object-fit:cover;
+ object-position:80% center;
+ z-index:-2;
+}
+.contact-banner:after {
+ content:"";
+ background:linear-gradient(90deg,#032c22df, #032c227d 45%,transparent 80%);
+ z-index:-1;
+}
+.contact-banner>div,.contact-options {width:min(1320px,calc(100% - 64px));margin-inline:auto}
+.contact-banner p {text-transform:uppercase;font-weight:700;font-size:14px;letter-spacing:.13em;color:#ffdc88}
+.contact-banner h1 {font-size:clamp(44px,5.3vw,82px);letter-spacing:-.04em;margin-top:10px}
+.contact-options {display:grid;grid-template-columns:1.2fr 1fr;padding-block:clamp(38px,5vw,84px);gap:6%}
+.contact-options>div+div {border-left:1px solid #b68b46;padding-left:12%}
+.contact-options h2 {font-size:clamp(30px,3vw,44px);letter-spacing:-.03em}
+.contact-options p {line-height:1.65;font-size:17px;max-width:52ch;margin:14px 0 20px}
+.contact-options a {display:flex;width:fit-content;align-items:center;gap:12px;font-weight:600;min-height:46px;overflow-wrap:anywhere}
+.contact-options a:hover {text-decoration:underline;text-underline-offset:4px}
+.contact-options .icon {color:#ae7416}
+[data-theme=night] .contact-page {background:var(--night-bg);color:var(--night-text)}
+[data-theme=night] .contact-options .icon {color:var(--night-gold)}
+@media(min-width:1200px) {
+ .care-hero,.bree-hero {height:auto;min-height:clamp(280px,23vw,365px)}
+ .care-hero-copy,.bree-hero-copy,.care-main,.care-extras,.about-width {
+  width:min(1320px,calc(100% - 64px));max-width:none;margin-inline:auto;
+ }
+ .care-hero-copy,.bree-hero-copy,.contact-banner>div {padding-block:clamp(38px,3.2vw,52px) 26px}
+ .contact-banner {align-items:start}
+ .bree-hero>img {object-position:50% 28%}
+ .bree-intro {grid-template-columns:34% minmax(0,1fr) 20%;gap:3%;padding-top:32px}
+ .bree-bio {margin-right:0}
+ .local-badge {margin-top:0}
+ .care-grid {grid-template-columns:repeat(5,minmax(0,1fr))}
+ .care-main {padding-top:20px}
+ .about-page {--a:min(.08333333vw,1.17px)}
+ .services-page {--s:min(.08333333vw,1.17px)}
+}
+@media(max-width:740px) {
+ .contact-options,.contact-banner>div {width:calc(100% - 40px)}
+ .contact-options {grid-template-columns:1fr;gap:28px}
+ .contact-options>div+div {border-left:0;border-top:1px solid #b68b46;padding:28px 0 0}
+ .contact-banner p {font-size:12px;letter-spacing:.08em}
+ .contact-banner img {object-position:78% center}
+ .contact-banner:after {background:linear-gradient(90deg,#032c22c9,#032c2266 70%,transparent)}
+ .bree-hero>img {object-position:74% center}
+}
+@media(min-width:1200px) {
+ .care-hero>img {object-position:50% 12%}
+ .bree-eyebrow:before {margin-left:0}
+ .bree-eyebrow,.care-eyebrow {gap:14px;letter-spacing:.18em;line-height:1.2}
+ .bree-eyebrow:before,.care-eyebrow:before {width:32px}
+ .bree-hero h1,.care-hero h1 {margin-top:12px}
+ .local-badge .local-watermark {top:-32px;width:72px;height:72px;right:0}
+}
+
+.contact-options>div+div p {margin-bottom:6px}
+.map-actions {display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.map-actions button {display:none}
+#salon-map {
+ display:block;
+ width:100%;
+ height:clamp(230px,19vw,300px);
+ border:1px solid #ad93556b;
+ border-radius:16px;
+ margin-top:14px;
+ background:#cddbcc;
+}
+@media(min-width:741px) {
+ .contact-page .contact-options {grid-template-columns:1fr 1.2fr;gap:5%}
+ .contact-page .contact-options>div+div {padding-left:9%}
+}
+@media(max-width:740px) {
+ #salon-map:not(.is-open) {display:none}
+ .map-actions {margin-top:16px;gap:8px}
+ .map-actions a,.map-actions button {
+  display:flex;align-items:center;justify-content:center;gap:6px;
+  min-height:46px;padding:8px 10px;border-radius:24px;
+  font-size:14px;font-weight:600;flex:1 0 auto;
+ }
+ .map-actions a {background:#053e2e;color:#fffaf3}
+ .map-actions a .icon {color:#ffcf72;width:18px;height:18px}
+ .map-actions button {border:1px solid currentColor}
+ [data-theme=night] .map-actions a {background:#ffcf72;color:#12382b}
+ [data-theme=night] .map-actions a .icon {color:inherit}
+}

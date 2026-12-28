@@ -1,19 +1,14 @@
 ﻿/* Tablets: deliberate portrait and landscape layouts between phone and desktop. */
 @media(min-width:600px) and (max-width:1199px){
- html{scroll-padding-top:144px}body{padding-bottom:0}#root{overflow:clip}section{scroll-margin-top:144px}
- header,header.services-header{position:sticky;top:0;z-index:30;height:128px;box-shadow:0 2px 16px #002a1714}
- header .header-inner,header.services-header .header-inner,header.gallery-header .header-inner{display:grid;grid-template-columns:auto 1fr;grid-template-rows:80px 48px;width:calc(100% - 48px);height:128px;max-width:1120px;gap:0 20px}
+ html{scroll-padding-top:88px}body{padding-bottom:0}#root{overflow:clip}section{scroll-margin-top:88px}
+ header,header.services-header{position:sticky;top:0;z-index:30;height:80px;box-shadow:0 2px 16px #002a1714}
+ header .header-inner,header.services-header .header-inner,header.gallery-header .header-inner{display:grid;grid-template-columns:auto 1fr;grid-template-rows:80px;width:calc(100% - 48px);height:80px;max-width:1120px;gap:0 20px}
  header .brand{grid-column:1;grid-row:1;gap:7px}header .brand-mark{width:75px;height:60px}header .brand-name{font-size:26px}header .brand-name strong{font-size:31px}header .brand-name small,header.services-header .brand-name small{font-size:8px;letter-spacing:.8px;margin-top:6px}
  header .header-actions{grid-column:2;grid-row:1;justify-self:end;margin:0;gap:12px}
  header .header-actions .header-book,header.services-header .header-book{display:inline-flex;min-height:44px;font-size:14px;padding:0 19px}
- header .mobile-toggle{display:none}
  header .phone-link,header.services-header .phone-link{display:none}
  .theme-selector{padding:2px;gap:0}.theme-selector button{width:42px;height:42px;border-radius:22px}.theme-selector svg{width:20px;height:20px}
- header .navigation,header.services-header .navigation,header .navigation.is-open,header.services-header .navigation.is-open{position:static;grid-column:1/-1;grid-row:2;display:flex;align-items:stretch;justify-content:space-between;gap:8px;margin:0;padding:0;background:none;border:0;border-top:1px solid #31563d20;box-shadow:none}
- header .navigation a,header .navigation button,header.services-header .navigation a,header.services-header .navigation button{display:flex;align-items:center;justify-content:center;flex:1;min-height:46px;padding:10px 8px;font-size:15px;line-height:1.2;border-radius:0;text-align:center;white-space:nowrap}
- header .navigation .active,header.services-header .navigation .active{background:none;color:#b0781e}
  header.services-header .navigation{border-top-color:#ffffff23}header.services-header .navigation .active{color:#ffdc8a}
- header .navigation .active:after,header.services-header .navigation .active:after{display:block;position:absolute;left:25%;right:25%;width:auto;bottom:0;height:3px;border-radius:3px;background:#d6a343}
  .mobile-booking-bar{display:none}
  .wrap,.about-width,.gallery-container{width:calc(100% - 64px);max-width:1080px;margin-inline:auto}
  .button{min-height:46px;font-size:15px}.button .icon{width:21px;height:21px}

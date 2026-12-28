@@ -1,0 +1,40 @@
+﻿.schedule{width:min(1120px,calc(100% - 56px));margin:0 auto;padding:44px 0;scroll-margin-top:94px}
+.schedule h2{font-size:clamp(30px,3.5vw,46px);letter-spacing:-.03em}
+.schedule p{line-height:1.55;margin:10px 0 16px}
+.schedule-board{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(20px,4vw,56px);margin:22px 0;padding:clamp(20px,3vw,40px);border-radius:22px;background:#fffbf4;border:1px solid #b686394d;box-shadow:0 8px 28px #182c190a}
+[data-theme=night] .schedule-board{background:var(--night-surface)}
+.month-line,.month-days{display:grid;align-items:center;text-align:center}
+.month-line{grid-template-columns:44px 1fr 44px;margin-bottom:12px}
+.schedule h3{font:700 clamp(21px,2vw,28px) Georgia,serif}
+.month-line button{font-size:30px;height:44px}
+.month-days{grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.month-days span{font-size:13px;font-weight:700;margin-bottom:8px}
+.month-days button{min-height:44px;border-radius:12px;position:relative}
+.schedule button:disabled{cursor:default;opacity:.43}
+.month-days button:enabled:hover{outline:1px solid #bf872c}
+.month-days .has-time{background:#dfeedd;color:#143c29;font-weight:bold}
+.month-days .has-time:after{content:'';position:absolute;bottom:4px;left:calc(50% - 2px);width:5px;height:5px;border-radius:50%;background:currentColor}
+.month-days button[aria-pressed=true]:enabled{background:#ffcf73;color:#103328}
+.day-panel{background:#093d2f;color:#fffaf1;padding:clamp(22px,3vw,36px);border-radius:18px;align-self:start;overflow-wrap:anywhere}
+.time-list,.schedule form{display:flex;align-items:end;flex-wrap:wrap;gap:10px}
+.time-list a,.time-list button,.day-panel .button.green{background:#ffe2a6;color:#173d30;padding:12px 16px;min-height:44px;border-radius:25px;font-weight:600}
+.time-list a:hover,.time-list button:hover{background:white}
+.schedule .jump-date{display:inline-block;text-decoration:underline;text-underline-offset:4px;font-weight:600;padding:12px 0;margin-right:12px}
+.schedule form{margin:16px 0}
+.schedule label{display:grid;gap:6px;max-width:100%}
+.schedule input{min-width:0;width:100%;font:inherit;border:1px solid #ac965b;border-radius:10px;padding:10px;background:#fffaf1;color:#123c2e;color-scheme:light}
+.schedule .owner-login{font-size:15px}
+.schedule summary{cursor:pointer;width:fit-content}
+.schedule [role=alert]{border-left:4px solid #ce7c1e;padding-left:14px}
+.contact-page .contact-options{border-top:1px solid #bd985052}
+@media(max-width:840px){
+ .schedule-board{grid-template-columns:minmax(0,1fr)}
+ .schedule{max-width:610px}
+}
+@media(max-width:500px){
+ .schedule{width:calc(100% - 32px);padding-block:30px}
+ .schedule-board{padding:14px 8px}
+ .month-days{gap:2px}
+ .month-days button{min-height:40px}
+ .schedule .jump-date{font-size:14px}
+}

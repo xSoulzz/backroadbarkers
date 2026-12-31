@@ -20,7 +20,8 @@ export function calendarApi(file=process.env.CALENDAR_DB || 'availability.sqlite
  db.exec('CREATE TABLE IF NOT EXISTS openings (slot TEXT PRIMARY KEY)')
  const content=contentApi(db)
  const list=db.prepare('SELECT slot FROM openings WHERE slot > ? ORDER BY slot')
- const add=db.prepare('INSERT OR IGNORE INTO openings VALUES (?)')
+ // One statement publishes the whole selection, even when some openings already exist.
+ const add=db.prepare('INSERT OR IGNORE INTO openings (slot) SELECT value FROM json_each(?)')
  const remove=db.prepare('DELETE FROM openings WHERE slot = ?')
  return (req:IncomingMessage,res:ServerResponse,next:()=>void)=>{
   const path=req.url?.split('?')[0]
@@ -43,12 +44,16 @@ export function calendarApi(file=process.env.CALENDAR_DB || 'availability.sqlite
    if(path==='/api/content')return void content(req,res)
    if(req.method!=='GET'){
     if(req.method==='PUT'||req.method==='DELETE'){
-     const slot=new URL(req.url!, 'http://localhost').searchParams.get('slot')||''
-     if(!/^20\d\d-\d\d-\d\dT([01]\d|2[0-3]):[0-5]\d$/.test(slot) ||
-       !Number.isFinite(Date.parse(slot+'Z')) || new Date(slot+'Z').toISOString().slice(0,16)!==slot || slot<=now)
-      return reply(400,{error:'Choose a valid future time in Kaslo.'})
-     if(req.method==='PUT' && !add.run(slot).changes)return reply(409,{error:'That opening is already listed.'})
-     if(req.method==='DELETE')remove.run(slot)
+     const slots=new URL(req.url!, 'http://localhost').searchParams.getAll('slot')
+     if(req.method==='DELETE' && slots.length!==1)return reply(400,{error:'Remove one opening at a time.'})
+     if(slots.length>100)return reply(400,{error:'Publish up to 100 openings at a time.'})
+     if(!slots.length || slots.some(slot=>
+       !/^20\d\d-\d\d-\d\dT([01]\d|2[0-3]):[0-5]\d$/.test(slot) ||
+       !Number.isFinite(Date.parse(slot+'Z')) || new Date(slot+'Z').toISOString().slice(0,16)!==slot || slot<=now))
+      return reply(400,{error:'Choose a future start time for every date in Kaslo.'})
+     if(req.method==='PUT' && !add.run(JSON.stringify(slots)).changes)
+      return reply(409,{error:'These times are already listed.'})
+     if(req.method==='DELETE')remove.run(slots[0])
     }else if(req.method!=='POST')return reply(405,{error:'Unsupported request.'})
    }
    reply(200,{today:now.slice(0,10),slots:list.all(now).map(row=>row.slot)})

@@ -2,11 +2,13 @@
 
 ## For Bree
 
-1. Open Contact, then Salon owner sign-in beneath the calendar. Paste your private calendar key and choose Manage calendar. A password manager can keep it for you.
-2. Choose a day and set a start time in Kaslo time. Publish time makes one opening public immediately. Repeat for other openings. Allow enough space between starts for the services you offer.
-3. Customers can request a time by email or contact you directly. An email request does not reserve it. Check that the time is still free before confirming.
-4. When you accept an appointment or need time off, select the day, press the time marked × and choose Remove. To reschedule, remove the old opening and publish a new one.
-5. Choose Exit owner mode when finished. Refreshing the page also signs you out.
+1. Open **Owner sign-in** in the footer and choose **Calendar** after signing in. You can also use **Salon owner sign-in** on the Contact page with the same private key.
+2. Choose a day and set a start time in Kaslo time. Use **Add another time** for each extra opening. Allow enough time between appointments for the services you offer.
+3. To use the same times on other dates, choose **Select multiple dates** and tap those days. Your first date stays selected. Review the list and remove any unwanted dates with ×.
+4. Choose **Publish time** or **Publish … openings** to make your selection public immediately. Already listed times are skipped. You can publish up to 100 openings together.
+5. Customers can request a time by email or contact you directly. An email request does not reserve it. Check that the time is still free before confirming.
+6. To take an opening off the calendar, select a single day, press the time marked × and choose **Remove**. Do this when you accept an appointment or need time off. To reschedule, remove the old opening and publish a new one.
+7. Choose **Sign out** in the Salon desk or **Exit owner mode** on the Contact page when finished. Refreshing the page also signs you out.
 
 The availability table stores only dates and times. The same database also holds the Salon desk posts, drafts and photos. There is no client database or sync with a personal calendar.
 

@@ -80,7 +80,7 @@ export default function Owner(){
    void run(async()=>{setItems(await request(key));login(key)})
   }}>
    <label>Private owner key<input type="password" name="key" required autoComplete="current-password"/></label>
-   <button className="button green" disabled={busy}>Sign in</button>
+   <button className="button" disabled={busy}>Sign in</button>
   </form>:<>
    <div className="studio-tools">
     <button disabled={busy} onClick={()=>{if(leave())setItem(blank('post'))}}>Write a post</button>
@@ -109,7 +109,7 @@ export default function Owner(){
       {item.image&&<><img className="upload-preview" src={item.image} alt="Selected photo"/><button type="button" onClick={()=>change({image:''})}>Remove image</button></>}
       {item.kind==='post'&&<details><summary>Preview post</summary><Story item={item} preview/></details>}
       <div className="studio-tools">
-       <button type="submit" className="button green">{item.published?'Publish changes':'Publish'}</button>
+       <button type="submit" className="button">{item.published?'Publish changes':'Publish'}</button>
        <button type="button" onClick={()=>save(false)}>{item.published?'Unpublish to draft':'Save draft'}</button>
       </div>
      </fieldset>

@@ -2,17 +2,24 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { createHash } from 'node:crypto'
-import { filters, galleryManifest, filterEntries, nextIndex } from '../src/galleryData.ts'
+import { filters, galleryManifest, filterEntries, galleryFilterFromSearch, nextIndex } from '../src/galleryData.ts'
 
 test('all seven requested filters are present',()=>assert.deepEqual(filters,['All','Before & After','Grooming','Bathing','Dental','Happy Clients','Behind the Scenes']))
 test('dental close-ups appear only after selecting Dental',()=>{
  for(const filter of filters.filter(f=>f!=='Dental'))assert.ok(filterEntries(galleryManifest,filter).every(e=>e.category!=='Dental'),filter)
- assert.equal(filterEntries(galleryManifest,'Dental').length,1)
- assert.equal(filterEntries(galleryManifest,'All').length,14)
+ assert.equal(filterEntries(galleryManifest,'Dental').length,4)
+ assert.equal(filterEntries(galleryManifest,'All').length,19)
+})
+test('category links select a single supported topic and default to the non-dental gallery',()=>{
+ assert.equal(galleryFilterFromSearch('?category=Dental'),'Dental')
+ assert.equal(galleryFilterFromSearch('?category=Before+%26+After'),'Before & After')
+ assert.equal(galleryFilterFromSearch('?category=unknown'),'All')
+ assert.equal(galleryFilterFromSearch(''),'All')
 })
 test('Before & After contains only non-dental comparisons',()=>{
  const results=filterEntries(galleryManifest,'Before & After')
- assert.equal(results.length,9)
+ assert.equal(results.length,10)
+ assert.ok(results.some(entry=>entry.file==='collie-comparison.jpg'))
  assert.ok(results.every(e=>e.comparison&&e.category!=='Dental'))
 })
 test('each category returns its own entries',()=>{
@@ -24,12 +31,18 @@ test('lightbox navigation wraps both ways and handles empty collections',()=>{
  assert.equal(nextIndex(0,1,1),0)
  assert.equal(nextIndex(0,1,0),0)
 })
-test('all originals exist intact at their supplied 206px size with no duplicates',()=>{
+test('the 206px originals and all eight supplied JPEGs exist with no duplicates',()=>{
  const hashes=new Set()
+ assert.equal(galleryManifest.filter(entry=>entry.file.endsWith('.jpg')).length,8)
  for(const entry of galleryManifest){
   const bytes=readFileSync(new URL(`../src/assets/gallery/${entry.file}`,import.meta.url))
-  assert.equal(bytes.readUInt32BE(16),206,entry.file)
-  assert.equal(bytes.readUInt32BE(20),206,entry.file)
+  if(entry.file.endsWith('.jpg')){
+   assert.equal(bytes.readUInt16BE(0),0xffd8,entry.file)
+   assert.equal(bytes.readUInt16BE(bytes.length-2),0xffd9,entry.file)
+  }else{
+   assert.equal(bytes.readUInt32BE(16),206,entry.file)
+   assert.equal(bytes.readUInt32BE(20),206,entry.file)
+  }
   const hash=createHash('sha256').update(bytes).digest('hex')
   assert.ok(!hashes.has(hash),entry.file)
   hashes.add(hash)

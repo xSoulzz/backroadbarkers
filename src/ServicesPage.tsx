@@ -1,49 +1,105 @@
-﻿import { useEffect, useRef, useState } from 'react'
-import { Icon, Forest } from './components'
-import type { IconName } from './components'
-import hero from './assets/services-hero.png'
-import husky from './assets/deshedding.png'
-import photos from './assets/homepage-dogs.png'
-import dental from './assets/dog-gallery.png'
+import { ComingSoon, Icon, SectionTitle } from './components'
+import { BookingCTA } from './site'
+import { bath, coatCare, dental, glands, groom, nails, trims } from './services'
+import schnauzer from './assets/gallery/schnauzer.jpg'
 import './ServicesPage.css'
 
-type Service = { title: string; description: string; price: number; icon: IconName | 'package'; cell: number; details: string[] }
-const offerings: Service[] = [
- {title:'Bath & Refresh',description:'A gentle, refreshing clean for a healthy, happy coat.',price:35,icon:'bath',cell:0,details:['Gentle bath and thorough rinse','Drying and brushing for a fresh, comfortable coat','Care tailored to your dog’s coat and temperament']},
- {title:'Full Grooming',description:'A complete grooming service including bath, brush, haircut and style.',price:75,icon:'scissors',cell:1,details:['Bath, brush and drying','Haircut and styling suited to your dog','A conversation about your preferred look before we begin']},
- {title:'Dental Care',description:'A gentle teeth cleaning to help reduce plaque, freshen breath and support oral health.',price:25,icon:'tooth',cell:2,details:['Gentle grooming dental care','Ask us about the care options suited to your dog','Grooming dental care does not replace veterinary dental treatment']},
- {title:'Nail Trim',description:'Safe and comfortable nail care to keep your dog active and pain-free.',price:15,icon:'scissors',cell:3,details:['Patient handling and careful nail trimming','Tell us about paw sensitivity when booking','A comfortable approach to your dog’s individual needs']},
- {title:'Full Package',description:'Our complete care bundle for a clean, healthy and well-groomed dog.',price:125,icon:'package',cell:1,details:['A complete grooming and care appointment','Discuss the services included for your dog when booking','Personalized care for their coat, comfort and grooming needs']},
-]
-const shedding: Service = {title:'De-Shedding',description:'A specialized treatment that helps reduce loose hair, remove excess undercoat and keep your dog’s coat healthy.',price:45,icon:'brush',cell:0,details:['Brushing to remove loose hair and excess undercoat','Coat care tailored to your dog','Ask about adding this treatment to your grooming visit']}
-function ServiceIcon({name}:{name:Service['icon']}) {
- return name === 'package' ? <svg className="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" aria-hidden="true"><path d="m3 7 9-5 9 5-9 5Zm0 0v11l9 4 9-4V7M12 12v10M7 4l10 6M3 7 1 12l9 4 2-4 2 4 9-4-2-5"/></svg> : <Icon name={name}/>
+export function ServicePreview() {
+  const featured = [groom, bath, nails, dental]
+  return <section id="services" className="service-preview wrap">
+    <div className="section-row">
+      <SectionTitle>Our services</SectionTitle>
+      <a className="text-link" href="/services">View pricing <Icon name="arrow"/></a>
+    </div>
+    <div className="preview-grid">
+      {featured.map(service => <a key={service.id} className="preview-card" href={'/services#' + service.id}>
+        <div className="preview-visual">
+          {service === groom
+            ? <img src={schnauzer} alt="Freshly groomed schnauzer with a neatly rounded beard" loading="lazy"/>
+            : <span className={'service-photo photo-' + service.id} aria-hidden="true"/>}
+          {service === dental && <ComingSoon/>}
+        </div>
+        <div className="preview-caption">
+          <div><h3>{service.name}</h3><p>{service.price}{service === dental && ' first visit'}</p></div>
+          <Icon name="diagonal"/>
+        </div>
+      </a>)}
+    </div>
+  </section>
 }
-function Price({value}:{value:number}) {return <div className="price-pill">From <strong>${value}</strong></div>}
-export default function ServicesPage({onBook}:{onBook:()=>void}) {
- const [selected,setSelected]=useState<Service|null>(null)
- const detailDialog=useRef<HTMLDialogElement>(null)
- useEffect(()=>{if(selected) detailDialog.current?.showModal();else detailDialog.current?.close()},[selected])
- const bookSelected=()=>{detailDialog.current?.close();setSelected(null);onBook()}
- return <div className="services-page">
-  <section className="care-hero" aria-labelledby="care-title">
-   <img src={hero} alt="A happy golden retriever resting on a log in an alpine forest" fetchPriority="high"/>
-   <div className="care-hero-shade"/>
-   <div className="care-hero-copy"><p className="care-eyebrow">Our Services</p><h1 id="care-title">Professional Care<br/>for <em>Happy, Healthy Dogs</em></h1><p>A full range of grooming and care services, tailored<br className="care-desktop-break"/> to your dog’s needs, comfort and well-being.</p></div>
+
+function DentalCare() {
+  return <section id={dental.id} className="dental-care" aria-labelledby="dental-title">
+    <div className="wrap dental-layout">
+      <div className="dental-summary">
+        <ComingSoon/>
+        <h2 id="dental-title">Non-anesthetic teeth cleaning</h2>
+        <p>For dogs and cats. Appointments aren’t open yet.</p>
+        <div className="dental-prices">
+          <div><strong>{dental.price}</strong>First visit</div>
+          <div><strong>{dental.upkeep}</strong>Each follow-up on a 6-month schedule</div>
+        </div>
+        <a className="text-link" href="/gallery?category=Dental">See before &amp; after photos <Icon name="arrow"/></a>
+      </div>
+      <div className="dental-details">
+        <h3>Healthy smiles, happier pets!</h3>
+        <p>Your pet’s oral health is part of their overall well-being. Regular brushing at home is a great habit for both dogs and cats, but plaque and tartar can still build up.</p>
+        <p>Our goal is to provide gentle, thorough care in a calm setting. We take our time, watch for signs of stress and treat every pet with patience, kindness and respect.</p>
+        <p className="care-scope">This cosmetic cleaning focuses on visible plaque and tartar above the gumline. We don’t diagnose or treat dental disease, perform extractions or replace professional veterinary dental care.</p>
+        <details>
+          <summary>Putting your pet’s health first</summary>
+          <p>Every pet gets an initial assessment before cleaning. If we notice loose teeth, signs of infection or significant dental disease, or anything else that concerns us, we’ll recommend following up with your veterinarian.</p>
+        </details>
+        <details>
+          <summary>Why is dental care so important?</summary>
+          <p>Bad breath, yellow or brown tartar and irritated gums can be signs of dental problems that affect your pet’s comfort and overall health. Without regular dental care, plaque and tartar can accumulate, potentially leading to gum disease, discomfort and other complications.</p>
+          <p>Talk to your veterinarian about dental exams, cleaning and home care. A healthy mouth helps your furry family member feel their best, and every pet deserves a healthy, happy smile.</p>
+        </details>
+      </div>
+    </div>
   </section>
-  <section className="care-main" aria-labelledby="main-services-title">
-   <div className="care-heading"><Icon name="paw"/><h2 id="main-services-title">Main Services</h2></div>
-   <div className="care-grid">{offerings.map((s,i)=><article key={s.title} className={`care-card ${i===4?'featured':''}`}>
-    {i===4 && <span className="best-value">★ Best Value</span>}
-    <div className={`care-photo care-photo-${i}`} role="img" aria-label={i===2?'A dog’s clean teeth':s.title}><div style={{backgroundImage:`url(${i===2?dental:photos})`,backgroundSize:i===2?'300% 300%':'300% 400%',backgroundPosition:`${s.cell%3*50}% ${Math.floor(s.cell/3)*100/3}%`}}/></div>
-    <div className="care-card-body"><span className="care-icon"><ServiceIcon name={s.icon}/></span><h3>{s.title}</h3><p>{s.description}</p><Price value={s.price}/><button className="care-plus" aria-label={`View ${s.title} details`} onClick={()=>setSelected(s)}>+</button></div>
-   </article>)}</div>
-  </section>
-  <section className="care-extras" aria-label="Additional grooming services">
-   <article className="shedding-service"><img src={husky} alt="A husky enjoying a gentle brushing to remove loose undercoat" loading="lazy"/><div><h2><span className="extras-icon"><Icon name="brush"/></span>De-Shedding</h2><p>{shedding.description}</p><div className="shedding-price"><Price value={45}/><button className="care-plus" aria-label="View De-Shedding details" onClick={()=>setSelected(shedding)}>+</button></div></div></article>
-   <article className="premium-extras"><div className="premium-heading"><span className="extras-icon"><Icon name="leaf"/></span><div><h2>Premium Add-Ons</h2><p>Enhance your dog’s grooming experience<br/> with optional upgrades.</p></div></div><ul>{['Conditioning Treatment','Paw & Pad Care','Ear Cleaning','Coat & Skin Boost','Deodorizing Finish'].map(item=><li key={item}>{item}</li>)}</ul><div className="coming-soon"><Icon name="paw"/><p>More<br/>Add-Ons<br/>Coming Soon!</p></div></article>
-  </section>
-  <section className="care-booking" aria-labelledby="care-booking-title"><Forest/><div className="care-booking-content"><Icon name="paw"/><h2 id="care-booking-title">Ready to Book?</h2><p>Give your dog the care they deserve.</p><button className="button gold" onClick={onBook}><Icon name="calendar"/>Book Appointment<Icon name="arrow"/></button></div></section>
-  <dialog ref={detailDialog} className="care-dialog" aria-labelledby="care-detail-title" onCancel={()=>setSelected(null)} onClick={event=>{if(event.target===event.currentTarget)setSelected(null)}}><button className="dialog-close round-button" aria-label="Close service details" onClick={()=>setSelected(null)}><Icon name="close"/></button>{selected && <><p className="eyebrow">Personalized care for your dog</p><h2 id="care-detail-title">{selected.title}</h2><p>{selected.description}</p><ul>{selected.details.map(item=><li key={item}>{item}</li>)}</ul><Price value={selected.price}/><p className="care-price-note">Starting price. We’ll confirm the final price and service details with you when booking.</p><button className="button green" onClick={bookSelected}><Icon name="calendar"/>Book Appointment</button></>}</dialog>
- </div>
+}
+
+export default function ServicesPage() {
+  return <div className="services-page">
+    <div className="page-intro wrap">
+      <p className="eyebrow"><Icon name="paw"/>Backroad Barkers</p>
+      <h1>Services <span>&amp; pricing</span></h1>
+      <p>Starting prices vary with coat, size and condition. Bree will confirm the price with you before your visit.</p>
+    </div>
+    <div className="wrap price-menu">
+      <article className="groom-feature" id={groom.id}>
+        <div className="groom-picture">
+          <img src={schnauzer} alt="A schnauzer on Bree’s grooming table after a full groom"/>
+        </div>
+        <div className="groom-details">
+          <div className="service-line"><h2>{groom.name}</h2><strong>{groom.price}</strong></div>
+          <p>{groom.description}</p>
+          <h3>Every full groom includes</h3>
+          <ul>{groom.included.map(item => <li key={item}><Icon name="check"/>{item}</li>)}</ul>
+          <p>Ear hair removal by request. Anal gland expression is {glands.price} extra.</p>
+          <BookingCTA label="Book a groom"/>
+        </div>
+      </article>
+      <div className="menu-columns">
+        <section>
+          <SectionTitle>Coat care</SectionTitle>
+          {coatCare.map(service => <article key={service.id} id={service.id}>
+            <div className="service-line"><h3>{service.name}</h3><strong>{service.price}</strong></div>
+            <p>{service.description}</p>
+          </article>)}
+        </section>
+        <section>
+          <SectionTitle>Trims &amp; extras</SectionTitle>
+          {trims.map(service => <article key={service.id} id={service.id}>
+            <div className="service-line"><h3>{service.name}</h3><strong>{service.price}</strong></div>
+            {service.description && <p>{service.description}</p>}
+          </article>)}
+          <p>Ask Bree about conditioning treatments, extra coat and skin care or a deodorizing finish.</p>
+          <BookingCTA label="Check availability"/>
+        </section>
+      </div>
+    </div>
+    <DentalCare/>
+  </div>
 }

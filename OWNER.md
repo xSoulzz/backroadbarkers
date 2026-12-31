@@ -16,7 +16,7 @@ Visitors will see the newest published post on Home and the full collection unde
 1. Choose **Add a photo**. Add a caption and describe the picture for anyone using a screen reader.
 2. Pick the category. For a side-by-side comparison, upload one combined photo and tick **Before & after comparison**. Dental photos only appear when someone chooses Dental.
 3. Select a JPEG, PNG or WebP photo up to 25 MB. Check the preview and choose **Publish**. Keep your original photo separately. The website saves a smaller copy.
-4. Look under **Fresh from the salon** in Gallery. For a dental photo, open **Browse by topic** and select **Dental** first.
+4. Look under **Fresh from the salon** in Gallery. For a dental photo, select **Dental** at the top of the gallery.
 
 ## Change your mind
 
@@ -27,6 +27,9 @@ Visitors will see the newest published post on Home and the full collection unde
 
 ## Manage appointments
 
-Choose **Calendar** to publish or remove individual openings in Kaslo time. Customers request appointments by email. Remove an opening when you confirm it. Use **Back to library** to return to posts and photos.
+1. Choose **Calendar**, select a date and enter a start time in Kaslo time. Use **Add another time** to offer more than one opening.
+2. Choose **Select multiple dates** to offer those same times on more days. Check the selected dates and choose **Publish** to make the openings public.
+3. Customers request appointments by email. When you confirm one, select that day, press the time marked × and choose **Remove**.
+4. Use **Back to library** to return to posts and photos.
 
 Choose **Sign out** when you’re finished.

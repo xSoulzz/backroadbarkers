@@ -1,5 +1,16 @@
 ﻿export const chapters = [
   {
+    title: 'A day with Bree',
+    note: 'A tidy beard, a lighter coat and a few quiet cuddles.',
+    photos: [
+      ['21', 'Bree and a freshly trimmed friend'],
+      ['24', 'Those whiskers!'],
+      ['17', 'Time for a cuddle'],
+      ['18', 'The collie, before and after'],
+      ['23', 'Out in the sunshine'],
+    ],
+  },
+  {
     title: 'From shaggy to smiling',
     note: 'A bath, a trim and one very good reason to show off that bandana.',
     photos: [
@@ -37,6 +48,15 @@
       ['09', 'Riding home in style'],
     ],
   },
-  { title: 'Dental care', note: 'A close-up look at the teeth before and after cleaning.', photos: [['07', 'Before & after']] },
+  {
+    title: 'Dental care',
+    note: 'A close-up look at the teeth before and after cleaning.',
+    photos: [
+      ['19', 'Canine teeth'],
+      ['20', 'Back teeth'],
+      ['22', 'A side view'],
+      ['07', 'Before and after'],
+    ],
+  },
 ] as const
 

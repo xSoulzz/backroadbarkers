@@ -1,24 +1,22 @@
 ﻿import { useState } from 'react'
 import Availability from './Availability'
-import landscape from './assets/booking-landscape.png'
-import { CONTACT } from './site'
+import { CONTACT } from './contact'
+import './ContactPage.css'
 import { Icon } from './components'
 
 export default function ContactPage() {
  const [mapOpen,setMapOpen]=useState(false)
  return <div className="contact-page">
-  <section className="contact-banner">
-   <img src={landscape} alt="" fetchPriority="high"/>
-   <div>
-    <p>Backroad Barkers · Kaslo, BC</p>
-    <h1>Contact Bree</h1>
-   </div>
+  <section className="page-intro wrap">
+   <p className="eyebrow"><Icon name="paw"/>Kaslo, British Columbia</p>
+   <h1>Contact <span>Bree</span></h1>
+   <p>Choose an opening below or get in touch about your dog’s next visit. Bree confirms each appointment personally.</p>
   </section>
   <Availability/>
-  <section className="contact-options" aria-label="Contact the salon">
+  <section className="contact-options wrap" aria-label="Contact the salon">
    <div>
     <h2>Plan a visit</h2>
-    <p>Call, email or message me on Facebook with your dog’s breed, the service you’d like and a few dates that work for you. I’ll confirm your appointment directly.</p>
+    <p>Tell me your dog’s name and breed, the service you’d like and a few dates that work for you.</p>
     <a href={CONTACT.tel}><Icon name="phone"/>{CONTACT.phone}</a>
     <a href={CONTACT.mailto}><Icon name="mail"/>{CONTACT.email}</a>
     <a href={CONTACT.messenger} target="_blank" rel="noopener noreferrer">
@@ -31,17 +29,17 @@ export default function ContactPage() {
    </div>
    <div>
     <h2>Find the salon</h2>
-    <p>{CONTACT.address}<br/>Kaslo area, British Columbia</p>
+    <p>{CONTACT.address}</p>
     <div className="map-actions">
      <a href={CONTACT.maps} target="_blank" rel="noopener noreferrer" aria-label="Get directions in Google Maps"><Icon name="pin"/>Get directions</a>
      <button aria-controls="salon-map" aria-expanded={mapOpen} onClick={()=>setMapOpen(!mapOpen)}>
       {mapOpen?'Hide map':'Show map'}
      </button>
     </div>
-    <iframe id="salon-map" className={mapOpen?'is-open':''}
+    {mapOpen && <iframe id="salon-map"
      title={'Map of Backroad Barkers at '+CONTACT.address}
      src={'https://www.google.com/maps?q='+CONTACT.destination+'&z=15&output=embed'}
-     loading="lazy" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen/>
+     loading="lazy" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen/>}
    </div>
   </section>
  </div>
